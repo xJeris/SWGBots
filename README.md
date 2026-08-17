@@ -5,12 +5,9 @@ non-hostile, unkillable, randomly-appearing/named humanoid NPCs that wander and 
 every real pre-CU starting city, so a low-population server still feels like a lived-in
 world instead of an empty one.
 
-Not bots in the sense of fake game clients — these are ordinary NPC objects using
-Core3's own existing spawn/AI/appearance systems, repurposed rather than replaced. No
-engine changes, no C++ changes, no client changes. Everything here is Lua content plus a
-two-line patch to one stock file.
+These are ordinary NPC objects using Core3's own existing spawn/AI/appearance systems.
 
-## What this actually does
+## Features
 
 - Spawns humanoid NPCs with randomized appearance (species, gender, clothing) and
   randomized names, drawn from the same asset pools the game already uses for its own
@@ -27,13 +24,12 @@ two-line patch to one stock file.
   that planet, and respawns when a player logs in or travels there. Nothing sits loaded
   wasting resources for an empty city.
 - **Server-wide proportional cap**: each city has its own population tier
-  (major/mid/minor), but a global cap keeps the total sane if many cities are active
-  simultaneously — every active city gets scaled down evenly rather than whichever city
-  got there first hogging the whole budget.
+  (major/mid/minor). A global cap keeps track of the overall total. If many cities are active
+  simultaneously — every active city gets scaled down evenly.
 - **Targetable but invulnerable**: these NPCs can be clicked/inspected (useful if you
   later want to add conversation/interaction hooks) but can never take damage or die,
   even by accident.
-- Covers all 22 real starting cities across all 5 pre-CU starting planets (Corellia,
+- Covers all 22 starting cities across all 5 pre-CU starting planets (Corellia,
   Naboo, Tatooine, Rori, Talus), at three population tiers so minor outposts don't feel
   as busy as the classic major cities.
 
@@ -63,12 +59,11 @@ two-line patch to one stock file.
    are empty stubs, so a straight copy is safe there.
 
 2. **Apply the one stock-file patch**, `patches/playerTriggers.lua.patch.txt`. This
-   is the only file outside `custom_scripts/` this feature touches, and it's a real
-   patch (two lines added to two functions), not a droppable file — apply it by hand
+   is the only file outside `custom_scripts/` this feature touches. Apply it by hand
    to your server's own `MMOCoreORB/bin/scripts/screenplays/playerTriggers.lua`, since
    your copy may differ from a stock one (other mods, different SWGEmu revision, etc).
    The patch file has full before/after content and an explanation of why this file
-   specifically needs touching (short version: there's no way to hook "a player just
+   specifically needs editing (short version: there's no way to hook "a player just
    logged in, globally" from purely custom content — this is Core3's own sanctioned
    extension point for that, already used the same way by stock systems like
    `ServerEventAutomation`).
@@ -149,15 +144,14 @@ Then add one `includeFile(...)` line for your new file to
 `sim_player_coordinator.lua` lines (load order matters — see the comment at the top of
 that file). No other file needs to change.
 
-Real landmark coordinates for a city can usually be pulled straight from Core3's own
+Landmark coordinates for a city can usually be pulled straight from Core3's own
 stock per-city screenplay at `MMOCoreORB/bin/scripts/screenplays/cities/<planet>_
 <cityname>.lua` — look for its `mobiles` table (landmark-commented sections like
 `-- Starport`, `-- Cantina`) and `patrolPoints`/`patrolMobiles` tables (existing
 street-level coordinate chains, reusable directly as routes). Not every city has rich
 data — two of the included minor cities (Mos Taike, Deeja Peak) turned out to have no
 usable patrol/route data in the stock game at all, and are wander-only as a result
-(empty `routeHubs = {}`) rather than having a fabricated route. That's a legitimate,
-supported configuration, not a bug.
+(empty `routeHubs = {}`) rather than having a fabricated route.
 
 ## Uninstalling
 
