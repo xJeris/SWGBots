@@ -213,5 +213,7 @@ footprint outside the files listed above.
 Built as custom content for a personal Core3 server, using only Core3's own existing
 stock systems (spawn API, dressgroup appearance pools, patrol AI, name generation) —
 no original game assets are included in this repository, only new Lua logic and
-references to asset paths that already exist in a stock Core3 install. Use, modify, and
-redistribute freely.
+references to asset paths that already exist in a stock Core3 install.
+
+Licensed under the [MIT License](LICENSE) — use, modify, and redistribute freely,
+including in your own Core3-based projects.
