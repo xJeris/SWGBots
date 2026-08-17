@@ -1,0 +1,16 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Editor/IDE folders
+.vscode/
+.idea/
+
+# Nothing else should end up in this repo - it's meant to hold ONLY the
+# portable sim player content (custom_scripts/, patches/, README.md). The
+# actual Core3/engine3 server source, client files, WSL/server-management
+# scripts, and everything else from the parent SWG_Dev project intentionally
+# live outside this folder and are never copied in here.

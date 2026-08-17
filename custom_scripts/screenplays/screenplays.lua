@@ -1,0 +1,28 @@
+-- === swgdev custom: sim players ===
+-- Load order matters: base + coordinator must load before any per-city file,
+-- since every city extends SimPlayerCityScreenPlay and calls into
+-- SimPlayerCoordinator.
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_base.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_coordinator.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_coronet.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_theed.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_mos_eisley.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_anchorhead.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_tyrena.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_kor_vella.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_keren.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_narmle.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_dearic.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_bela_vistal.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_doaba_guerfel.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_vreni_island.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_bestine.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_wayfar.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_mos_entha.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_mos_espa.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_mos_taike.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_moenia.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_deeja.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_kaadara.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_restuss.lua")
+includeFile("../custom_scripts/screenplays/simplayer/sim_player_nashal.lua")

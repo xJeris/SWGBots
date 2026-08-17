@@ -1,0 +1,65 @@
+This is the ONLY stock Core3 file this feature touches. It's provided as a reference
+diff, not a file to drop in directly - your target server's playerTriggers.lua may
+differ from this exact copy (other mods, different SWGEmu revision, etc), so apply
+the two marked additions by hand rather than overwriting the whole file.
+
+Location on the server: MMOCoreORB/bin/scripts/screenplays/playerTriggers.lua
+
+======================================================================
+BEFORE (stock, unmodified):
+======================================================================
+
+PlayerTriggers = { }
+
+function PlayerTriggers:playerLoggedIn(pPlayer)
+	if (pPlayer == nil) then
+		return
+	end
+	ServerEventAutomation:playerLoggedIn(pPlayer)
+	BestineElection:playerLoggedIn(pPlayer)
+end
+
+function PlayerTriggers:playerLoggedOut(pPlayer)
+	if (pPlayer == nil) then
+		return
+	end
+	ServerEventAutomation:playerLoggedOut(pPlayer)
+end
+
+======================================================================
+AFTER (with the two added lines, marked with a comment each):
+======================================================================
+
+PlayerTriggers = { }
+
+function PlayerTriggers:playerLoggedIn(pPlayer)
+	if (pPlayer == nil) then
+		return
+	end
+	ServerEventAutomation:playerLoggedIn(pPlayer)
+	BestineElection:playerLoggedIn(pPlayer)
+	-- swgdev custom: sim players
+	SimPlayerCoordinator:dispatchGlobalLogin(pPlayer)
+end
+
+function PlayerTriggers:playerLoggedOut(pPlayer)
+	if (pPlayer == nil) then
+		return
+	end
+	ServerEventAutomation:playerLoggedOut(pPlayer)
+	-- swgdev custom: sim players
+	SimPlayerCoordinator:dispatchGlobalLogout(pPlayer)
+end
+
+======================================================================
+
+Why this file specifically: Core3 has no way to attach a per-player LOGGEDIN observer
+before a player's first login (the observer needs a player object reference that
+doesn't exist yet), so there's no purely-custom-file way to detect "a player just
+logged in, globally." playerTriggers.lua is Core3's own sanctioned extension point for
+this - other stock systems (ServerEventAutomation, BestineElection) already hook into
+it the same way. This is the one place a truly self-contained custom_scripts/ package
+cannot avoid touching a stock file.
+
+To remove this feature later: delete these two added lines (and their comments) from
+playerTriggers.lua, restoring it to the BEFORE version above.
